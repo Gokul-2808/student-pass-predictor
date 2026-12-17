@@ -73,4 +73,4 @@ This model was tested only on a small synthetic dataset. It may learn relationsh
 
 ## Demo
 
-No hosted app or demo video is included yet. Add the URL here after publishing.
+https://student-pass-predictor-model.streamlit.app/
