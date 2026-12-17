@@ -1,0 +1,109 @@
+{
+  "app_name": "Student Pass Predictor",
+  "purpose": "Estimate the modelled probability that a student passes (final score 40 or more) from five study-habit inputs.",
+  "data_file": "ml_student_scores_v1.csv",
+  "data_rows": 400,
+  "training_rows": 320,
+  "test_rows": 80,
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratify": true
+  },
+  "features": [
+    "study_hours_per_week",
+    "attendance_pct",
+    "sleep_hours",
+    "practice_tests_taken",
+    "previous_score"
+  ],
+  "labels": {
+    "study_hours_per_week": "Study hours per week",
+    "attendance_pct": "Attendance (%)",
+    "sleep_hours": "Sleep hours per night",
+    "practice_tests_taken": "Practice tests taken",
+    "previous_score": "Previous score (0-100)"
+  },
+  "steps": {
+    "study_hours_per_week": 0.5,
+    "attendance_pct": 1.0,
+    "sleep_hours": 0.5,
+    "practice_tests_taken": 1.0,
+    "previous_score": 1.0
+  },
+  "ranges": {
+    "study_hours_per_week": [
+      0.0,
+      30.2
+    ],
+    "attendance_pct": [
+      42.0,
+      100.0
+    ],
+    "sleep_hours": [
+      4.0,
+      9.5
+    ],
+    "practice_tests_taken": [
+      0.0,
+      10.0
+    ],
+    "previous_score": [
+      15.0,
+      94.0
+    ]
+  },
+  "medians": {
+    "study_hours_per_week": 11.3,
+    "attendance_pct": 79.0,
+    "sleep_hours": 6.9,
+    "practice_tests_taken": 5.0,
+    "previous_score": 59.0
+  },
+  "missing_values": {
+    "study_hours_per_week": 15,
+    "attendance_pct": 4,
+    "sleep_hours": 14,
+    "practice_tests_taken": 0,
+    "previous_score": 0
+  },
+  "missing_values_total_features": 33,
+  "missing_value_handling": "Median imputation fitted on training rows only, inside the saved pipeline.",
+  "label_rule": "Pass = final_score >= 40; Fail = final_score < 40.",
+  "threshold": 0.5,
+  "metrics": {
+    "accuracy": 0.9,
+    "precision_fail": 0.857,
+    "recall_fail": 0.667,
+    "precision_pass": 0.909,
+    "recall_pass": 0.968,
+    "f1_fail": 0.75,
+    "baseline_accuracy": 0.775,
+    "confusion_matrix_labels": [
+      "Fail",
+      "Pass"
+    ],
+    "confusion_matrix": [
+      [
+        12,
+        6
+      ],
+      [
+        2,
+        60
+      ]
+    ],
+    "test_fail_count": 18,
+    "test_pass_count": 62,
+    "missed_failing_students": 6,
+    "false_alarm_passing_students": 2
+  },
+  "class_counts": {
+    "pass": 310,
+    "fail": 90
+  },
+  "majority_class": "Pass",
+  "scikit_learn": "1.8.0",
+  "model_type": "Pipeline(SimpleImputer(median), StandardScaler, LogisticRegression(max_iter=1000))",
+  "training_data_notice": "All records are synthetic and created for practice; not real student records."
+}
